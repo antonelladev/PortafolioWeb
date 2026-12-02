@@ -48,10 +48,7 @@
 
   <div class="nav-links" id="navLinks">
     <a href="#about" data-magnetic>Sobre mí</a>
-    
-    
-    <a href="#activities" data-magnetic>Trabajos del semestre</a>
-    
+    <a href="#activities" data-magnetic>Actividades</a>
     <a href="#contact" data-magnetic>Contacto</a>
   </div>
 
@@ -108,7 +105,7 @@
 
         <div class="hero__actions" data-reveal>
           <a href="#activities" class="btn btn--primary" data-magnetic>
-            <span>Ver trabajos</span>
+            <span>Ver actividades</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a href="#contact" class="btn btn--outline" data-magnetic>Contacto</a>
@@ -180,60 +177,26 @@
     </div>
   </section>
 
-  
-  <!-- ============ 3. TRABAJOS DEL SEMESTRE ============ -->
-  <section class="projects" id="activities">
+  <!-- ============ 3. ACTIVIDADES DEL SEMESTRE ============ -->
+  <!--
+    Las tarjetas se generan desde el arreglo ACTIVITIES en script.js.
+    Para subir una tarea nueva solo agrega un objeto allí (no toques este HTML).
+  -->
+  <section class="activities" id="activities">
     <div class="section-head" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__dot"></span> 03 · Trabajos del semestre</p>
-      <h2 class="section-title">Un registro de lo que he aprendido y construido.</h2>
+      <p class="eyebrow"><span class="eyebrow__dot"></span> 02 · Actividades</p>
+      <h2 class="section-title">Mis actividades del semestre.</h2>
     </div>
 
-    <div class="projects__grid">
-
-      <article class="project-tile" data-reveal>
-        <div class="project-tile__media project-tile__media--empty">
-          <span>01</span>
-        </div>
-        <div class="project-tile__overlay project-tile__overlay--static">
-          <span class="project-tile__tag">Actividad académica</span>
-          <h3 class="project-tile__title">Trabajo 01</h3>
-          <p class="project-tile__desc">Descripción de la práctica o actividad realizada durante el semestre.</p>
-          <span class="project-tile__cta">Próximamente</span>
-        </div>
-      </article>
-
-      <article class="project-tile" data-reveal>
-        <div class="project-tile__media project-tile__media--empty">
-          <span>02</span>
-        </div>
-        <div class="project-tile__overlay project-tile__overlay--static">
-          <span class="project-tile__tag">Actividad académica</span>
-          <h3 class="project-tile__title">Trabajo 02</h3>
-          <p class="project-tile__desc">Descripción de la práctica o actividad realizada durante el semestre.</p>
-          <span class="project-tile__cta">Próximamente</span>
-        </div>
-      </article>
-
-      <article class="project-tile" data-reveal>
-        <div class="project-tile__media project-tile__media--empty">
-          <span>03</span>
-        </div>
-        <div class="project-tile__overlay project-tile__overlay--static">
-          <span class="project-tile__tag">Actividad académica</span>
-          <h3 class="project-tile__title">Trabajo 03</h3>
-          <p class="project-tile__desc">Descripción de la práctica o actividad realizada durante el semestre.</p>
-          <span class="project-tile__cta">Próximamente</span>
-        </div>
-      </article>
-
-    </div>
+    <div class="activities__filters" id="activitiesFilters" role="group" aria-label="Filtrar por unidad"></div>
+    <div class="activities__grid" id="activitiesGrid"></div>
   </section>
 
-<!-- ============ 7. CONTACTO ============ -->
+  <!-- ============ 7. CONTACTO ============ -->
   <section class="contact" id="contact">
     <div class="contact__inner glass" data-reveal>
       <div class="contact__copy">
-        <p class="eyebrow"><span class="eyebrow__dot"></span> 06 · Contacto</p>
+        <p class="eyebrow"><span class="eyebrow__dot"></span> 03 · Contacto</p>
         <h2 class="section-title">Construyamos algo juntos.</h2>
         <p class="contact__lead">Ya sea una idea, una oportunidad laboral o solo para saludar — mi bandeja
           de entrada está abierta.</p>

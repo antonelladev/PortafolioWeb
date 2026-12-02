@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initLoader();
+  initActivities();
   initYear();
   initParticles();
   initCustomCursor();
@@ -15,9 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealOnScroll();
   initHeroTerminal();
   initHeroObject();
-  initStackMarquee();
   initMagneticButtons();
-  initCertificatesSlider();
   initBackToTop();
   initContactForm();
 });
@@ -324,83 +323,196 @@ function initHeroObject(){
   });
 }
 
-/* ---------- Tech stack: carrusel horizontal infinito ---------- */
-const TECH_STACK = [
-  { name: 'HTML5', tag: 'Markup', icon: '</>' },
-  { name: 'CSS3', tag: 'Estilos', icon: '#' },
-  { name: 'JavaScript', tag: 'Lenguaje', icon: 'JS' },
-  { name: 'TypeScript', tag: 'Lenguaje', icon: 'TS' },
-  { name: 'React', tag: 'Librería', icon: '⚛' },
-  { name: 'Python', tag: 'Lenguaje', icon: 'Py' },
-  { name: 'Django', tag: 'Framework', icon: '◧' },
-  { name: 'C++', tag: 'Lógica & DSA', icon: 'C++' },
-  { name: 'MySQL', tag: 'Base de datos', icon: '⛁' },
-  { name: 'MongoDB', tag: 'Base de datos', icon: '⬡' },
-  { name: 'Git & GitHub', tag: 'Control de versiones', icon: '⑂' },
-  { name: 'Linux', tag: 'Sistemas', icon: '$' },
-  { name: 'Figma', tag: 'UI/UX', icon: '◆' },
-  { name: 'VS Code', tag: 'Editor', icon: '{}' }
-  // 👉 Agrega más tecnologías aquí; el carrusel se ajusta solo.
+/* ---------- Actividades del semestre ----------
+   PARA SUBIR UNA TAREA NUEVA: copia un bloque { ... } de la lista y cámbialo.
+
+   Estructura de carpetas esperada (una por actividad):
+     actividades/actividad01-html/index.html      <- la página real de la tarea
+     actividades/actividad01-html/img/captura.png <- captura de pantalla
+
+   Campos:
+     unit     -> unidad de aprendizaje (los filtros se crean solos)
+     title    -> nombre de la actividad
+     desc     -> breve explicación del objetivo y lo que desarrollaste
+     image    -> captura de pantalla (ruta local)
+     preview  -> enlace a la página real de la actividad (abre en pestaña nueva)
+     cta      -> texto del botón (opcional, por defecto 'Vista previa')
+     tags     -> tecnologías usadas (opcional)
+     date     -> fecha o semana (opcional)
+------------------------------------------------ */
+const ACTIVITIES = [
+  // ───────── UNIDAD 2 · HTML y CSS ─────────
+  {
+    unit: 'Unidad 2',
+    title: 'HTML — Práctica 1',
+    desc: 'Primera página web propia del grupo: práctica de listas, imágenes locales y enlaces con HTML puro.',
+    image: 'actividades/actividad01-html/img/captura.png',
+    preview: 'actividades/actividad01-html/index.html',
+    tags: ['HTML'],
+    date: '31 ago'
+  },
+  {
+    unit: 'Unidad 2',
+    title: 'CSS — Archivo externo y más reglas',
+    desc: 'Tabla de cinco productos estilizada desde un archivo CSS externo: selectores por id y clase, colores, fondos y tipografías (familia, tamaño, estilo y grosor).',
+    image: 'actividades/actividad02-css/img/captura.png',
+    preview: 'actividades/actividad02-css/index.html',
+    tags: ['HTML', 'CSS'],
+    date: '17 sept'
+  },
+  {
+    unit: 'Unidad 2',
+    title: 'Modelo de cajas',
+    desc: 'Ejemplos del box model aplicados en una página: content, padding, border y margin.',
+    image: 'actividades/actividad03-modelo-cajas/img/captura.png',
+    preview: 'actividades/actividad03-modelo-cajas/index.html',
+    tags: ['HTML', 'CSS'],
+    date: '18 sept'
+  },
+  {
+    unit: 'Unidad 2',
+    title: 'Color, tipografía e iconografía',
+    desc: 'Investigación y ejemplos prácticos del uso de color, fuentes e iconos en HTML y CSS, con explicación del código.',
+    image: 'actividades/actividad04-color-tipografia/img/captura.png',
+    preview: 'actividades/actividad04-color-tipografia/index.html',
+    tags: ['HTML', 'CSS'],
+    date: '23 sept'
+  },
+
+  // ───────── UNIDAD 3 · Bootstrap ─────────
+  {
+    unit: 'Unidad 3',
+    title: 'Bootstrap 1',
+    desc: 'Primer sitio con Bootstrap: sistema de grillas, componentes listos para usar y diseño responsivo.',
+    image: 'actividades/actividad05-bootstrap1/img/captura.png',
+    preview: 'actividades/actividad05-bootstrap1/index.html',
+    tags: ['Bootstrap', 'HTML'],
+    date: '9 oct'
+  },
+  {
+    unit: 'Unidad 3',
+    title: 'Bootstrap en local',
+    desc: 'Sitio web con Bootstrap instalado de forma local (CSS, JS e imágenes dentro del proyecto, sin CDN).',
+    image: 'actividades/actividad06-bootstrap-local/img/captura.png',
+    preview: 'actividades/actividad06-bootstrap-local/index.html',
+    tags: ['Bootstrap', 'CSS', 'HTML'],
+    date: '12 oct'
+  },
+  {
+    unit: 'Unidad 3',
+    title: 'Bootstrap examples',
+    desc: 'Adaptación de una plantilla oficial de ejemplos de Bootstrap 5.3 a un tema distinto, con todos los recursos en local.',
+    image: 'actividades/actividad07-bootstrap-examples/img/captura.png',
+    preview: 'actividades/actividad07-bootstrap-examples/index.html',
+    tags: ['Bootstrap', 'HTML'],
+    date: '15 oct'
+  },
+  // 👉 DESCOMENTA este bloque y pega tu enlace público de Canva:
+  // {
+  //   unit: 'Unidad 3',
+  //   title: 'Infografía de Bootstrap',
+  //   desc: 'Resumen visual de Bootstrap: cómo usarlo (CDN y descarga), grillas y breakpoints, componentes y ejemplos.',
+  //   image: 'actividades/actividad08-infografia-bootstrap/img/captura.png',
+  //   preview: 'PEGA_AQUI_TU_LINK_DE_CANVA',
+  //   cta: 'Ver infografía',
+  //   tags: ['Canva', 'Bootstrap'],
+  //   date: '16 oct'
+  // },
+
+  // ───────── UNIDAD 4 · JavaScript y DOM ─────────
+  {
+    unit: 'Unidad 4',
+    title: 'Selectores en JavaScript',
+    desc: 'Uso práctico de getElementById, getElementsByClassName, getElementsByTagName, getElementsByName y querySelector sobre un sitio de ejemplo.',
+    image: 'actividades/actividad09-selectores-js/img/captura.png',
+    preview: 'actividades/actividad09-selectores-js/index.html',
+    tags: ['HTML', 'JavaScript'],
+    date: '23 oct'
+  },
+  {
+    unit: 'Unidad 4',
+    title: 'Manipulando el DOM',
+    desc: 'Sitio de perfil profesional de varias páginas con menú: cambia contenido y estilos, maneja clases y atributos, escucha eventos y crea o elimina elementos con JavaScript.',
+    image: 'actividades/actividad10-manipulando-dom/img/captura.png',
+    preview: 'https://sitioweb-lindarodriguez.netlify.app',
+    tags: ['HTML', 'Bootstrap', 'JavaScript'],
+    date: '5 nov'
+  },
+
+  // ───────── UNIDAD 5 · Control de versiones ─────────
+  {
+    unit: 'Unidad 5',
+    title: 'Sistemas de control de versiones',
+    desc: 'Cuentas en GitHub y GitLab con perfil completo, y una infografía de Git: qué es, características, comandos básicos y trabajo en equipo.',
+    image: 'actividades/actividad11-git/img/infografia-git.png',
+    preview: 'actividades/actividad11-git/img/infografia-git.png',
+    cta: 'Ver infografía',
+    tags: ['Git', 'GitHub', 'GitLab'],
+    date: '16 nov'
+  },
+  {
+    unit: 'Unidad 5',
+    title: 'Trabajo colaborativo',
+    desc: 'Sitio de servicios hecho en pareja con GitHub: repositorio compartido, ramas por estudiante, commits y pull requests.',
+    image: 'actividades/actividad12-colaborativo/img/captura.png',
+    preview: 'https://github.com/heidysuarezz08/detalles_sabores',
+    cta: 'Ver repositorio',
+    tags: ['Git', 'GitHub', 'HTML', 'CSS'],
+    date: '23 nov'
+  }
 ];
 
-function initStackMarquee(){
-  const track = document.getElementById('stackTrack');
-  if (!track) return;
+function initActivities(){
+  const grid = document.getElementById('activitiesGrid');
+  const filters = document.getElementById('activitiesFilters');
+  if (!grid) return;
 
-  const pill = (t) => `
-    <div class="stack__pill">
-      <span class="stack__pill-icon">${t.icon}</span>
-      <span class="stack__pill-name">${t.name}</span>
-      <span class="stack__pill-tag">${t.tag}</span>
-    </div>
-  `;
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  // Se duplica la lista para lograr un loop perfectamente continuo (translateX -50%).
-  const items = TECH_STACK.map(pill).join('') + TECH_STACK.map(pill).join('');
-  track.innerHTML = items;
-}
+  if (!ACTIVITIES.length){
+    grid.innerHTML = '<p class="activities__empty">Próximamente: aquí aparecerán mis actividades.</p>';
+    if (filters) filters.remove();
+    return;
+  }
 
-/* ---------- Certificados: slider arrastrable con flechas ---------- */
-function initCertificatesSlider(){
-  const track = document.getElementById('certTrack');
-  const prevBtn = document.getElementById('certPrev');
-  const nextBtn = document.getElementById('certNext');
-  if (!track) return;
+  const card = (a) => `
+    <article class="activity-card glass" data-reveal data-unit="${esc(a.unit)}">
+      <div class="activity-card__media">
+        <img src="${esc(a.image)}" alt="Captura de ${esc(a.title)}" loading="lazy"
+             onerror="this.parentElement.classList.add('activity-card__media--empty'); this.remove();">
+      </div>
+      <div class="activity-card__body">
+        <div class="activity-card__meta">
+          <span class="activity-card__unit">${esc(a.unit)}</span>
+          ${a.date ? `<span class="activity-card__date">${esc(a.date)}</span>` : ''}
+        </div>
+        <h3 class="activity-card__title">${esc(a.title)}</h3>
+        <p class="activity-card__desc">${esc(a.desc)}</p>
+        ${a.tags && a.tags.length ? `<div class="activity-card__tags">${a.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <a class="btn btn--primary activity-card__btn" href="${esc(a.preview)}" target="_blank" rel="noopener" data-magnetic>
+          <span>${esc(a.cta || 'Vista previa')}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>`;
 
-  const scrollAmount = () => Math.min(280, track.clientWidth * 0.8);
+  grid.innerHTML = ACTIVITIES.map(card).join('');
 
-  if (prevBtn) prevBtn.addEventListener('click', () => {
-    track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
-  });
-  if (nextBtn) nextBtn.addEventListener('click', () => {
-    track.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
-  });
+  // Filtros por unidad (solo si hay más de una)
+  const units = [...new Set(ACTIVITIES.map(a => a.unit))];
+  if (!filters || units.length < 2){ if (filters) filters.remove(); return; }
 
-  // Arrastre con mouse (los touchscreens ya tienen scroll nativo)
-  let isDown = false, startX = 0, scrollStart = 0, dragMoved = false;
+  filters.innerHTML = ['Todas', ...units]
+    .map((u, i) => `<button type="button" class="chip${i === 0 ? ' is-active' : ''}" data-filter="${esc(u)}">${esc(u)}</button>`)
+    .join('');
 
-  track.addEventListener('mousedown', (e) => {
-    isDown = true;
-    dragMoved = false;
-    track.classList.add('is-dragging');
-    startX = e.pageX;
-    scrollStart = track.scrollLeft;
-  });
-  window.addEventListener('mouseup', () => {
-    isDown = false;
-    track.classList.remove('is-dragging');
-  });
-  window.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    if (Math.abs(e.pageX - startX) > 6) dragMoved = true;
-    track.scrollLeft = scrollStart - (e.pageX - startX);
-  });
-
-  // Evita que un arrastre con mouse abra accidentalmente el PDF de una tarjeta
-  track.querySelectorAll('.cert-card').forEach((card) => {
-    card.addEventListener('click', (e) => {
-      if (dragMoved) e.preventDefault();
+  filters.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    filters.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-active', c === btn));
+    const f = btn.dataset.filter;
+    grid.querySelectorAll('.activity-card').forEach(c => {
+      c.hidden = !(f === 'Todas' || c.dataset.unit === f);
     });
   });
 }
